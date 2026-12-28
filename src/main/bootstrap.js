@@ -1,0 +1,100 @@
+const { RT } = require("../core/runtime");
+const { CONFIG } = require("../core/config");
+const { state, settings } = require("../core/state");
+const { loadSettings } = require("../core/storage");
+const { applyStreamerMode, initAdRemover } = require("../features/cosmetics-streamer");
+const { installChessComPuzzleHooks } = require("../puzzles/solution-reader");
+const { toggleAutoQueue } = require("../automation/auto-queue");
+const { GameHistory } = require("../features/game-history");
+const { resetCachedDb } = require("../engines/cache-download");
+const { scheduleEnforceBounds } = require("../ui/update-ui");
+const { mainLoop } = require("./tick-loop");
+const { installInputCapture } = require("./input-capture");
+const { initLivePresence } = require("./live-presence");
+
+let _booted = false;
+
+function boot() {
+    if (_booted) return;
+    _booted = true;
+
+    require("../hooks/install");
+    installChessComPuzzleHooks();
+    installInputCapture();
+    initLivePresence();
+
+    window.addEventListener("resize", scheduleEnforceBounds);
+    window.addEventListener("orientationchange", scheduleEnforceBounds);
+    window.visualViewport?.addEventListener("resize", scheduleEnforceBounds);
+    scheduleEnforceBounds();
+
+    window.addEventListener("pagehide", () => {
+        if (settings.saveGameHistory && state.activeGameRecord && state.activeGameRecord.moves?.length > 0) {
+            GameHistory.saveRecord(state.activeGameRecord);
+        }
+    });
+    window.addEventListener("pageshow", (ev) => {
+        state._siteMouseDown = false;
+        state._uiDragging = false;
+        state._panelResizeActive = false;
+        if (ev?.persisted) {
+            // iOS Safari BFCache restores leave suspended IndexedDB handles dead without firing onclose.
+            resetCachedDb();
+            state._playMoveInFlight = 0;
+            state._hoverDropScheduled = false;
+            state._hoverDropScheduledAt = 0;
+        }
+        scheduleEnforceBounds();
+    });
+
+    loadSettings();
+    initAdRemover();
+    applyStreamerMode();
+    if (document.body) toggleAutoQueue();
+    else document.addEventListener("DOMContentLoaded", () => toggleAutoQueue(), { once: true });
+
+    setInterval(mainLoop, CONFIG.LOOP_MS);
+    try {
+        const tickBlob = new Blob(
+            ["let tid=null; self.onmessage=(e)=>{ if(e.data){ if(!tid) tid=setInterval(()=>postMessage(1),50); } else { if(tid){clearInterval(tid);tid=null;} } };"],
+            { type: "application/javascript" }
+        );
+        const tickUrl = URL.createObjectURL(tickBlob);
+        const tickWorker = new Worker(tickUrl);
+        // Delay revocation so Safari/WebKit does not abort loading the Worker blob URL.
+        setTimeout(() => { try { URL.revokeObjectURL(tickUrl); } catch (_) {} }, 5000);
+        tickWorker.onmessage = () => {
+            if (document.hidden) {
+                if (RT.flushBgRafsFn) RT.flushBgRafsFn();
+                mainLoop();
+            }
+        };
+        const syncTickWorker = () => {
+            const nowVis = performance.now();
+            if (state._playMoveInFlight && (nowVis - state._playMoveInFlight) > (document.hidden ? 450 : 600)) {
+                state._playMoveInFlight = 0;
+            }
+            if (state._premovePending && (nowVis - (state._premovePending.at || 0)) > 1200) {
+                state._premovePending = null;
+            }
+            if (state._hoverDropScheduled && state._hoverDropScheduledAt && (nowVis - state._hoverDropScheduledAt) > 800) {
+                state._hoverDropScheduled = false;
+                state._hoverDropScheduledAt = 0;
+            }
+            if (document.hidden) {
+                state._siteMouseDown = false;
+            } else {
+                state._uiDragging = false;
+                scheduleEnforceBounds();
+            }
+            try { tickWorker.postMessage(Boolean(document.hidden)); } catch (_) {}
+            try { mainLoop(); } catch (_) {}
+        };
+        document.addEventListener("visibilitychange", syncTickWorker);
+        syncTickWorker();
+    } catch (err) {
+        try { console.warn("[BestChess] Background tick worker unavailable; tab throttling may slow automation:", err?.message || err); } catch (_) {}
+    }
+}
+
+Object.assign(exports, { boot });
