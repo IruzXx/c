@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BEST Cheat for Chess.com & Lichess
 
 Modular source repository for **BEST Cheat for Chess.com & Lichess (Stockfish 19, Maia-3 & Humanization)**, engineered so a lightweight GreasyFork userscript (`< 4 KB`) loads all runtime modules cleanly from GitHub via jsDelivr without hitting GreasyFork's 2 MB single-script size limit.
@@ -94,3 +95,6 @@ npm run release -- 17.6.6 --push
 3. Done — jsDelivr serves the immutable commit-pinned `dist/*.js` chunks globally over CDN.
 
 > **Important GreasyFork note:** GreasyFork requires external `@require` scripts to be unminified, readable JavaScript from allowed CDNs (`cdn.jsdelivr.net`, etc.). `scripts/build.mjs` keeps every chunk unminified and readable specifically for GreasyFork compliance.
+=======
+# c
+>>>>>>> 2c879b859608e8382f19b6bfeddcff8c4cbd6cbf
