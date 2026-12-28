@@ -68,7 +68,7 @@ const distSha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, enc
 userScript = rewriteUserScriptRequires(userScript, buildRes.outputs, distSha);
 
 for (const chunk of CHUNKS) {
-  const expectedPrefix = `https://cdn.jsdelivr.net/gh/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess@${distSha}/dist/${chunk.file}#sha256=`;
+  const expectedPrefix = `https://cdn.jsdelivr.net/gh/IruzXx/c@${distSha}/dist/${chunk.file}#sha256=`;
   if (!userScript.includes(expectedPrefix)) {
     throw new Error(`Missing commit/SRI-pinned @require in best-cheat.user.js: ${expectedPrefix}`);
   }

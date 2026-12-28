@@ -59,27 +59,27 @@
 // @grant         GM.xmlHttpRequest
 // @grant         unsafeWindow
 // @resource      stockfish.js https://unpkg.com/stockfish@19.0.1/bin/stockfish-19-lite-single.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/01-core.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/02-hooks.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/03-i18n.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/04-chess.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/05-features.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/06-openings.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/07-visuals.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/08-engines.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/09-analysis.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/10-puzzles-automation.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/11-ui.js
-// @require       https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/dist/12-main.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/01-core.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/02-hooks.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/03-i18n.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/04-chess.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/05-features.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/06-openings.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/07-visuals.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/08-engines.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/09-analysis.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/10-puzzles-automation.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/11-ui.js
+// @require       https://raw.githubusercontent.com/IruzXx/c/main/dist/12-main.js
 // @run-at        document-start
-// @downloadURL   https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/userscript/best-cheat.dev.user.js
-// @updateURL     https://raw.githubusercontent.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/main/userscript/best-cheat.dev.user.js
+// @downloadURL   https://raw.githubusercontent.com/IruzXx/c/main/userscript/best-cheat.dev.user.js
+// @updateURL     https://raw.githubusercontent.com/IruzXx/c/main/userscript/best-cheat.dev.user.js
 // ==/UserScript==
 
 (function () {
     "use strict";
 
-    const REPO = "Git-Ech0/BEST-Cheat-for-Chess.com-Lichess";
+    const REPO = "IruzXx/c";
     const BRANCH = "main";
     const CHUNKS = [
         "01-core.js",

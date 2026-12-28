@@ -372,13 +372,13 @@ export function formatRequireBlock(outputs, ref) {
     const code = outputs.get(chunk.file);
     if (code === undefined) throw new Error(`Missing built chunk for @require: ${chunk.file}`);
     const hash = sha256Base64(code);
-    return `// @require       https://cdn.jsdelivr.net/gh/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess@${ref}/dist/${chunk.file}#sha256=${hash}`;
+    return `// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@${ref}/dist/${chunk.file}#sha256=${hash}`;
   }).join("\n");
 }
 
 export function rewriteUserScriptRequires(src, outputs, ref) {
   const block = formatRequireBlock(outputs, ref);
-  const re = /(?:^\/\/\s*@require\s+https:\/\/cdn\.jsdelivr\.net\/gh\/Git-Ech0\/BEST-Cheat-for-Chess\.com-Lichess@[^\n]+\n?)+/m;
+  const re = /(?:^\/\/\s*@require\s+https:\/\/cdn\.jsdelivr\.net\/gh\/IruzXx\/c@[^\n]+\n?)+/m;
   if (!re.test(src)) {
     throw new Error("Could not find jsDelivr @require block in userscript/best-cheat.user.js");
   }

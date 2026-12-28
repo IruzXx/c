@@ -5,13 +5,13 @@
   "description": "Modular source repository for BEST Cheat for Chess.com & Lichess (Stockfish 19, Maia-3 & Humanization) with GreasyFork loader integration.",
   "license": "UNLICENSED",
   "author": "Ech0",
-  "homepage": "https://github.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess#readme",
+  "homepage": "https://github.com/IruzXx/c#readme",
   "bugs": {
-    "url": "https://github.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess/issues"
+    "url": "https://github.com/IruzXx/c/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Git-Ech0/BEST-Cheat-for-Chess.com-Lichess.git"
+    "url": "https://github.com/IruzXx/c.git"
   },
   "keywords": [
     "chess",
