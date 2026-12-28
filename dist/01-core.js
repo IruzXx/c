@@ -1591,7 +1591,7 @@
         const { LOCAL_ENGINES, getEngineById } = require("engines/registry.js");
         const { state, DEFAULT_SETTINGS, settings } = require("core/state.js");
         const VALID_MODEL_IDS = new Set(LOCAL_ENGINES.map((e) => e.id));
-        const VALID_LANGUAGES = new Set(["en", "es", "fr", "de", "pt", "ru", "zh", "hi", "ar", "tr", "vi"]);
+        const VALID_LANGUAGES = new Set(["en", "es", "fr", "de", "pt", "ru", "zh", "hi", "ar", "tr", "vi", "id"]);
         const VALID_LAYOUTS = new Set(["single", "double", "tabs"]);
         const VALID_UI_DESIGNS = new Set(["old", "new"]);
         const VALID_MOVE_AUDIO_MODES = new Set(["best", "played", "both"]);

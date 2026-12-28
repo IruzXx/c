@@ -43,3 +43,17 @@ test("All locales cover every English translation and tooltip", () => {
     }
   }
 });
+
+test("storage.saveSetting accepts every language in LANG_LIST", () => {
+  const { settings } = require("../src/core/state");
+  const { saveSetting } = require("../src/core/storage");
+  const prev = settings.language;
+  try {
+    for (const entry of LANG_LIST) {
+      saveSetting("language", entry.code);
+      assert.equal(settings.language, entry.code, `saveSetting rejected language: ${entry.code}`);
+    }
+  } finally {
+    saveSetting("language", prev);
+  }
+});
