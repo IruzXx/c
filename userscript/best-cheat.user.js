@@ -59,18 +59,18 @@
 // @grant         GM.xmlHttpRequest
 // @grant         unsafeWindow
 // @resource      stockfish.js https://unpkg.com/stockfish@19.0.1/bin/stockfish-19-lite-single.js
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/01-core.js#sha256=UMWGTWRIFBu1Xh7UDCOL13bYBDRZQYeea7Q0mKMuucg=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/02-hooks.js#sha256=hLSULo2zxriqN0LtSU+MDN+DWNf4qwb0x4CIoOa0N50=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/03-i18n.js#sha256=C3d0VfR9Pauqfzt+FT+JHdhlZ4IH3hls2QAZnr5EIm8=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/04-chess.js#sha256=QEu/cndsLd0KanuCi66DEb7jVZhROLHLxRGTNCuv0YE=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/05-features.js#sha256=yW2LegtTMTC+gwUTl/q34jNBIeIT62mScXWQ1DLTZP0=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/06-openings.js#sha256=2g3+cyrJsP55M/7SfI2LDgw9oVHKU8lCpAjuTiOe3eU=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/07-visuals.js#sha256=WDpnVpttv8bfAHWSintSnoaCG92LsjUBjAMsoCsWDrY=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/08-engines.js#sha256=/6vqfx+cZZpG7a2Gxt0FDrcdHRPOSlQmbpXt9JYOtAw=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/09-analysis.js#sha256=GsJ0B0fbT3D07IfSnFXCEwVovvepDz+F2C4MQLtjOG0=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/10-puzzles-automation.js#sha256=gCvL36WYXLgBlS+W+Yvq+LbV9hRlT/3gqF755TFBM8o=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/11-ui.js#sha256=bI/MPCJ9cWrMn5NjvcPV1nkcuMNYp+cZsYnPOgJtwV8=
-// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@26954242c2368f842b4c7f00d95e25edf07d9725/dist/12-main.js#sha256=vQWzEQGV138FHh7cgo44Jncqj2zco2oYEg71SqXejPA=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/01-core.js#sha256=UMWGTWRIFBu1Xh7UDCOL13bYBDRZQYeea7Q0mKMuucg=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/02-hooks.js#sha256=hLSULo2zxriqN0LtSU+MDN+DWNf4qwb0x4CIoOa0N50=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/03-i18n.js#sha256=nK4nCFyXlzwCjmDA7BukOSXJo7fxcNFslsK1Z2SRars=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/04-chess.js#sha256=QEu/cndsLd0KanuCi66DEb7jVZhROLHLxRGTNCuv0YE=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/05-features.js#sha256=yW2LegtTMTC+gwUTl/q34jNBIeIT62mScXWQ1DLTZP0=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/06-openings.js#sha256=2g3+cyrJsP55M/7SfI2LDgw9oVHKU8lCpAjuTiOe3eU=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/07-visuals.js#sha256=WDpnVpttv8bfAHWSintSnoaCG92LsjUBjAMsoCsWDrY=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/08-engines.js#sha256=/6vqfx+cZZpG7a2Gxt0FDrcdHRPOSlQmbpXt9JYOtAw=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/09-analysis.js#sha256=GsJ0B0fbT3D07IfSnFXCEwVovvepDz+F2C4MQLtjOG0=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/10-puzzles-automation.js#sha256=gCvL36WYXLgBlS+W+Yvq+LbV9hRlT/3gqF755TFBM8o=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/11-ui.js#sha256=bI/MPCJ9cWrMn5NjvcPV1nkcuMNYp+cZsYnPOgJtwV8=
+// @require       https://cdn.jsdelivr.net/gh/IruzXx/c@7ddcebae3fcc97636bb41d449c74ba44f7cc77b9/dist/12-main.js#sha256=vQWzEQGV138FHh7cgo44Jncqj2zco2oYEg71SqXejPA=
 // @antifeature   tracking Counts total live active users via a lightweight WebSocket (1-byte "p" keepalive ping every 10m only; zero usernames, cookies, IP logs, or game data sent or stored). Live graph: https://ech0.greasyfork.workers.dev
 // @run-at        document-start
 // @downloadURL https://raw.githubusercontent.com/IruzXx/c/main/userscript/best-cheat.user.js
